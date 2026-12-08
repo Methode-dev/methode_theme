@@ -24,12 +24,12 @@ class IrHttp(models.AbstractModel):
         """
         result = super().session_info()
         if result.get('uid') and self.env.user._is_internal():
-            payload = self.env['methode.dashboard.widget']._layout_payload()
+            payload = self.env['methode.dashboard.widget']._layout_payload(ensure=False)
             # Preferences ride with the layout for the same reason: the client has
             # to know which chrome zones to draw BEFORE it draws the skeleton, or
             # the stats row appears a moment late and the page jumps (§13.4).
             payload['preferences'] = \
-                self.env['methode.dashboard.preferences']._preferences_payload()
+                self.env['methode.dashboard.preferences']._preferences_payload(ensure=False)
             result['methode_dashboard'] = payload
             result['m_list_link_models'] = self._m_list_link_models()
         return result
